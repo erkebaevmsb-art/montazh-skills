@@ -116,7 +116,7 @@ def make_texts(T, W, H, tmp):
     elif words:
         spaced(d, W / 2, yh, " ".join(words), bold, fs * 0.45, (255, 255, 255, 235))
     p = os.path.join(tmp, "header.png")
-    shadow(hdr, int(6 * u), 0.45).save(p)
+    shadow(hdr, int(7 * u), 0.75).save(p)
     out["header"] = p
     # имена: «Имя & Имя» — & крупнее и ниже, как в образце
     nm = text_layer(W, H)
@@ -142,7 +142,7 @@ def make_texts(T, W, H, tmp):
     else:
         w = d.textlength(names, font=f1)
         d.text((W / 2 - w / 2, yn), names, font=f1, fill="white")
-    nm = shadow(nm, int(10 * u), 0.55)
+    nm = shadow(nm, int(12 * u), 0.65)
     p = os.path.join(tmp, "names.png")
     nm.save(p)
     out["names"] = p
@@ -164,7 +164,7 @@ def make_texts(T, W, H, tmp):
     else:
         spaced(d, W / 2, yl, names, fl, fl.size * 0.3, (255, 255, 255, 225))
     p = os.path.join(tmp, "lower.png")
-    shadow(lo, int(5 * u), 0.5).save(p)
+    shadow(lo, int(6 * u), 0.8).save(p)
     out["lower"] = p
     return out
 
@@ -197,8 +197,8 @@ def main(plan_path, media, out):
             vf.append(grade)
         # наезд — после покраски: размер кадра меняется покадрово, curves этого не любит
         if abs(z0 - 1) > 1e-3 or abs(z1 - 1) > 1e-3:
-            vf.append(f"scale=w='trunc({W}*({z0}+({z1}-{z0})*t/{d:.3f})/2)*2':h=-2:eval=frame:flags=bicubic,"
-                      f"crop={W}:{H}")
+            vf.append(f"scale=w='trunc({W}*max(1,{z0}+({z1}-{z0})*min(t/{d:.3f},1))/2)*2':h=-2:eval=frame:flags=bicubic,"
+                      f"crop={W}:{H},scale={W}:{H},setsar=1")  # свежие буферы фиксированного размера
         if s.get("white_in"):
             vf.append(f"fade=in:st=0:d={s['white_in']}:color={WHITE}")
         if s.get("white_out") and d > 0.3:
@@ -222,7 +222,7 @@ def main(plan_path, media, out):
         if s.get("bars"):
             b0, b1 = s["bars"]
             bh = int(H * (0.39 if W >= H else 0.3))
-            prog = f"({b0}+({b1}-{b0})*t/{d:.3f})"
+            prog = f"({b0}+({b1}-{b0})*min(t/{d:.3f},1))"
             fc += (f";color=black:s={W}x{bh}:r={fps}[bt];color=black:s={W}x{bh}:r={fps}[bb];"
                    f"[{last}][bt]overlay=x=0:y='-{bh}+{bh}*{prog}':shortest=1[o1];"
                    f"[o1][bb]overlay=x=0:y='{H}-{bh}*{prog}':shortest=1[v{k}]")
