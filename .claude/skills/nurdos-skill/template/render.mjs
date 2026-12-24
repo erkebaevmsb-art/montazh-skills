@@ -77,7 +77,7 @@ if (mode === 'stills') {
   } else if (P.music) { inp.push('-stream_loop', '-1', '-i', P.music); flt.push(`[${k++}:a]afade=t=out:st=${DUR - 1.2}:d=1.2[m]`); mix.push('[m]'); }
   const sfx = [];
   if (P.sfx !== false) {
-    P.shots.forEach((s, i) => { if (i && s.trans === 'blur') sfx.push([s.s - .18, 'whoosh', .12]); (s.items || []).forEach(c => sfx.push([c.t, 'pop', .1])); (s.checks || []).forEach(c => sfx.push([c.t + .15, 'click', .14])); if (s.type === 'end') { sfx.push([s.s + .2, 'thud', .14]); if (s.word) sfx.push([(s.italic?.t ?? s.word.t + .6) + .35, 'ding', .1]); } });
+    P.shots.forEach((s, i) => { if (i && s.trans === 'blur') sfx.push([s.s - .18, 'whoosh', .12]); (s.items || []).forEach(c => sfx.push([c.t, 'pop', .1])); (s.checks || []).forEach(c => sfx.push([c.t + .15, 'click', .14])); if (s.type === 'end') { sfx.push([s.s + .2, 'thud', .14]); if (s.word && s.input !== false) sfx.push([(s.italic?.t ?? s.word.t + .6) + .35, 'ding', .1]); } });
     (P.steps || []).forEach(c => sfx.push([c.s, 'pop', .1]));
   }
   sfx.forEach(([t, name, v]) => { inp.push('-i', `a/sfx/${name}.wav`); flt.push(`[${k}:a]aresample=48000,adelay=${Math.max(0, Math.round(t * 1000))}:all=1,volume=${v}[s${k}]`); mix.push(`[s${k++}]`); });

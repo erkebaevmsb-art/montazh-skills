@@ -94,7 +94,7 @@ function endcard(el, s) {
   if (s.small) { const e = $('small', el, esc(s.small.text)); e.style.top = y + 'px'; e.style.opacity = .85; blurIn(e, s.small.t); }
   if (s.word) big(el, { text: `*${s.word.text}*`, t: s.word.t }, y + 58, 122);
   if (s.italic) { const e = $('it', el, esc(s.italic.text)); e.style.top = y + 208 + 'px'; blurIn(e, s.italic.t, { y: 14 }); }
-  if (s.word && s.small) {
+  if (s.word && s.small && s.input !== false) {
     const b = $('inp', el, `<u></u><span></span><svg viewBox="0 0 94 94"><circle cx="47" cy="47" r="47" fill="var(--acc)"/><path d="M47 63V32M34 45l13-13 13 13" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
     b.style.top = y + 350 + 'px'; blurIn(b, s.small.t, { y: 60, sc: .1 });
     const send = (s.italic?.t ?? s.word.t + .6) + .35, w = s.word.text.replace(/[.!?]/g, '');
